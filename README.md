@@ -1,6 +1,6 @@
 # CFPB Consumer Complaints Analytics
 
-> An end-to-end data analytics project exploring U.S. consumer financial complaints using Python, PostgreSQL, and Power BI.
+> An end-to-end data analytics project exploring U.S. consumer financial complaints using Python, PostgreSQL, Power BI, and Tableau.
 
 ## Table of Contents
 - [Project Overview](#project-overview)
@@ -24,7 +24,7 @@ The **CFPB Consumer Complaints Analytics** project analyzes consumer complaints 
 
 The project uses a dataset of **6,634,578 complaints covering January 1 to November 19, 2026** to transform raw complaint data into meaningful business insights. The analysis focuses on complaint patterns, company response performance, geographic distribution, and response timeliness.
 
-The overall objective is to build a complete analytics workflow, from data collection and preparation to database modeling, SQL analysis, and an interactive Power BI dashboard.
+The overall objective is to build a complete analytics workflow, from data collection and preparation to database modeling, SQL analysis, and interactive dashboards in Power BI and Tableau.
 
 ## Business Questions
 
@@ -46,6 +46,8 @@ This project aims to answer the following questions:
 - **Coverage:** January 1 – November 19, 2026
 - **Volume:** 6,634,578 complaints, 3,989 companies, 11 products
 - **Data type:** Consumer complaints about financial products and services
+- **Data in this repository:** [Data folder](https://github.com/EslamAbd-ElAziz/CFPB-Complaints-Analytics-2026/tree/main/Data)
+- **Additional data files:** [Google Drive folder](https://drive.google.com/drive/folders/1t9YN8XZRleKrMgYsO20TRaq-fTv2zWpH)
 
 The dataset is collected from the CFPB public database and prepared for analysis through a Python-based data-cleaning process.
 
@@ -61,6 +63,7 @@ The dataset is collected from the CFPB public database and prepared for analysis
 | PostgreSQL | Relational database and analytics warehouse |
 | SQL | Data modeling, KPI calculations, queries, and views |
 | Power BI | Interactive dashboards and reporting |
+| Tableau | Interactive dashboards and geographic analysis |
 | Git & GitHub | Version control and project collaboration |
 
 ## Project Workflow
@@ -73,8 +76,9 @@ The project is organized into the following phases:
 | 2. Data Cleaning | Remove unnecessary columns, handle missing values, correct data types, and standardize column names and values | Python, Pandas | Completed |
 | 3. SQL Data Warehouse | Star schema with 1 fact and 6 dimension tables, primary/foreign keys, and indexes, loaded into PostgreSQL | PostgreSQL | Completed |
 | 4. SQL Analysis | KPI queries, rankings, window functions, and dashboard views | SQL | Completed |
-| 5. Power BI Dashboard | Connect to the star schema, build the data model and DAX measures, and design 5 report pages | Power BI | In Progress |
-| 6. Insights and Presentation | Summarize findings, develop recommendations, and prepare the final presentation | Documentation / Presentation | Planned |
+| 5. Power BI Dashboard | Data model, DAX measures, and 3 report pages (Executive Overview, Trends and Products, Company Performance) | Power BI | In Progress |
+| 6. Tableau Dashboard | 2 dashboards (Geography, Excluding Credit Reporting) built on aggregated SQL views | Tableau | Planned |
+| 7. Insights and Presentation | Summarize findings, develop recommendations, and prepare the final presentation | Documentation / Presentation | Planned |
 
 ## Data Model
 
@@ -103,19 +107,23 @@ The following KPIs are used to evaluate complaint volume and company response pe
 
 ## Dashboard Pages
 
-The Power BI report is built on the star schema and contains five pages:
+| # | Page | Tool | Content |
+|---|---|---|---|
+| 1 | **Executive Overview** | Power BI | KPI cards, monthly trend, top products and issues, response outcome, submission channel |
+| 2 | **Trends and Products** | Power BI | Credit reporting vs other products over time, top sub-issues, product summary |
+| 3 | **Company Performance** | Power BI | Top companies, volume vs relief rate, relief ranking, company scorecard |
+| 4 | **Geography** | Tableau | Complaints by state (map), top states, monthly trend per state |
+| 5 | **Excluding Credit Reporting** | Tableau | Companies and products once credit reporting is removed |
 
-1. **Executive Overview:** KPI cards and monthly trend
-2. **Trends and Products:** products, issues, and submission channels
-3. **Geography:** complaints by state
-4. **Company Performance:** complaint share, open complaints, and relief rate per company
-5. **Excluding Credit Reporting:** companies and products once credit reporting is removed
+All dashboards share the same design system: a navy and sand color palette, a left sidebar for filters and navigation, and a 1600 x 952 content area.
 
 ## Key Findings So Far
 
 - Credit reporting accounts for about **91%** of all complaints, and the three credit bureaus (Equifax, Experian, TransUnion) account for about **89%**.
 - Texas, Florida, and California have the highest complaint volumes.
-- The timely response rate is about **99.6%**, so relief rate is a better measure of company performance.
+- Monthly complaints rose from about 541 thousand in January to about 771 thousand in October (November is partial).
+- The timely response rate is about **99.6%**, so relief rate (about **30%** of closed complaints) is a better measure of company performance.
+- About **10%** of complaints are still in progress, and the vast majority are submitted through the web.
 - Because credit reporting dominates the data, a dedicated page excludes it to reveal patterns in other products and companies.
 
 ## Team and Responsibilities
@@ -129,30 +137,36 @@ The Power BI report is built on the star schema and contains five pages:
 | 5 | Sahar Mahmoud & Mahmoud Abdelaal | BI Developer — Power BI and Tableau |
 
 ### Completed Work
+
 - **Data Collection, Cleaning, and SQL Warehouse:** Eslam Magdy and Mohamed Nabil
 - **SQL Analyst, KPIs, Queries, and Views:** Maram Hamdey
-  
+- **Power BI data model, DAX measures, and Executive Overview page:** Eslam Magdy
+
 ### Role Details
 
 - **Team Lead:** Plans tasks and deadlines, builds the Power BI data model and measures, reviews team deliverables, manages the GitHub repository, and coordinates the final presentation.
-- **Power BI Developers:** Build the report pages, focusing on visual design, usability, and interactivity.
+- **Data Engineer:** Designs the star schema, loads the cleaned data into PostgreSQL, and documents the database.
+- **Python Data Analyst:** Performs data cleaning and exploratory analysis, and prepares analytical findings in notebooks.
+- **SQL Analyst:** Develops KPI queries and reusable views, and validates SQL results against the Python analysis.
+- **BI Developers:** Build the Power BI and Tableau dashboards, focusing on visual design, usability, and interactivity.
 
 ## Repository Structure
 
 ```text
-cfpb-consumer-complaints-analytics/
+CFPB-Complaints-Analytics-2026/
 │
-├── data/                        # Not stored on GitHub (too large) - see Project Resources
+├── Data/                        # Project data files (additional files on Google Drive)
+│    │      
+│    ├── notebooks/
+│    │    └── complaints_data_cleaning.ipynb
+│    │  
+│    └── sql/
+│         ├── 01_schema_dimensions_fact.sql    # Star schema, keys, and indexes
+│         ├── 02_kpi_queries.sql               # KPI and analysis queries
+│         └── 03_dashboard_views.sql           # Dashboard views
 │
-├── notebooks/
-│   └── complaints_data_cleaning.ipynb
-│
-├── sql/
-│   ├── 01_schema_dimensions_fact.sql    # Star schema, keys, and indexes
-│   ├── 02_kpi_queries.sql               # KPI and analysis queries
-│   └── 03_dashboard_views.sql           # Dashboard views
-│
-├── powerbi/                     # Power BI report (.pbix)
+├── powerbi/                     # Power BI report (.pbix) and theme
+├── tableau/                     # Tableau workbooks (.twbx)
 ├── docs/                        # Documentation, screenshots, and presentation
 │
 └── README.md
@@ -168,7 +182,10 @@ cfpb-consumer-complaints-analytics/
 - [x] Data cleaning
 - [x] PostgreSQL data warehouse
 - [x] SQL analysis and KPI development
-- [ ] Power BI dashboard
+- [x] Power BI data model and measures
+- [x] Power BI page 1: Executive Overview
+- [ ] Power BI pages 2 and 3
+- [ ] Tableau dashboards
 - [ ] Final insights and presentation
 
 ## Instructor
@@ -178,6 +195,7 @@ _Instructor name_
 ## Project Resources
 
 - **Official data source:** [CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/)
+- **Data folder (GitHub):** [Data](https://github.com/EslamAbd-ElAziz/CFPB-Complaints-Analytics-2026/tree/main/Data)
 - **Project files (Google Drive):** [Open project folder](https://drive.google.com/drive/folders/1t9YN8XZRleKrMgYsO20TRaq-fTv2zWpH)
 
 ---
