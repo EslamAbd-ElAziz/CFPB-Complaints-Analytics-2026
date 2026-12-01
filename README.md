@@ -190,7 +190,7 @@ CFPB-Complaints-Analytics-2026/
 
 ## Instructor
 
-_Instructor name_
+DR/Amr Ayyad
 
 ## Project Resources
 
