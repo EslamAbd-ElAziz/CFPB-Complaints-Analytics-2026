@@ -134,7 +134,7 @@ All dashboards share the same design system: a navy and sand color palette, a le
 | 2 | Eslam Magdy & Mohamed Nabil | Data Engineer — Data Collection and SQL Warehouse |
 | 3 | Mohamed Nabil | Python Data Analyst — Data Cleaning and Exploratory Analysis |
 | 4 | Maram Hamdey | SQL Analyst — KPIs, Queries, and Views |
-| 5 | Sahar Mahmoud & Mahmoud Abdelaal | BI Developer — Power BI and Tableau |
+| 5 | Sahar Mahmoud & Mahmoud Abdelaal & Eslam Magdy | BI Developer — Power BI and Tableau |
 
 ### Completed Work
 
