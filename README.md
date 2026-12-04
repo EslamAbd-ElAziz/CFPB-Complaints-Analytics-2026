@@ -209,7 +209,7 @@ DR/Amr Ayyad
 - **Data folder (GitHub):** [Data](https://github.com/EslamAbd-ElAziz/CFPB-Complaints-Analytics-2026/tree/main/Data)
 - **Project files (Google Drive):** [Open project folder](https://drive.google.com/drive/folders/1t9YN8XZRleKrMgYsO20TRaq-fTv2zWpH)
 - **Live Power BI report:** [Open the interactive dashboard](https://app.powerbi.com/view?r=eyJrIjoiNjVjODZiZWItYzk0OC00MDc2LWExMmUtZTIwMWU1MTA4ODllIiwidCI6IjI4NzlmMmQ1LWVlODYtNGUzMi04NjFlLTcyMzgxYjJlOTkzZCJ9&embedImagePlaceholder=true)
-- **Project infographic:** [View infographic](https://github.com/EslamAbd-ElAziz/CFPB-Complaints-Analytics-2026/blob/main/Data/Professional%20Data%20Analysis%20%E2%80%94%20DEPI%20Track%20Overview.pptx)
+- **Project infographic:** [View infographic](https://github.com/EslamAbd-ElAziz/CFPB-Complaints-Analytics-2026/blob/main/Data/CFPB_Project_Infographic_2560x1440.png)
 ---
 
 *Final version of the project, December 2026.*
