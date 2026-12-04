@@ -11,7 +11,7 @@
 - [Data Model](#data-model)
 - [Key Performance Indicators](#key-performance-indicators)
 - [Dashboard Pages](#dashboard-pages)
-- [Key Findings So Far](#key-findings-so-far)
+- [Key Findings](#key-findings)
 - [Team and Responsibilities](#team-and-responsibilities)
 - [Repository Structure](#repository-structure)
 - [Project Status](#project-status)
@@ -68,7 +68,7 @@ The dataset is collected from the CFPB public database and prepared for analysis
 
 ## Project Workflow
 
-The project is organized into the following phases:
+The project was delivered in the following phases:
 
 | Phase | Description | Tools | Status |
 |---|---|---|---|
@@ -76,9 +76,9 @@ The project is organized into the following phases:
 | 2. Data Cleaning | Remove unnecessary columns, handle missing values, correct data types, and standardize column names and values | Python, Pandas | Completed |
 | 3. SQL Data Warehouse | Star schema with 1 fact and 6 dimension tables, primary/foreign keys, and indexes, loaded into PostgreSQL | PostgreSQL | Completed |
 | 4. SQL Analysis | KPI queries, rankings, window functions, and dashboard views | SQL | Completed |
-| 5. Power BI Dashboard | Data model, DAX measures, and 3 report pages (Executive Overview, Trends and Products, Company Performance) | Power BI | In Progress |
-| 6. Tableau Dashboard | 2 dashboards (Geography, Excluding Credit Reporting) built on aggregated SQL views | Tableau | Planned |
-| 7. Insights and Presentation | Summarize findings, develop recommendations, and prepare the final presentation | Documentation / Presentation | Planned |
+| 5. Power BI Dashboard | Data model, DAX measures, and 3 report pages (Executive Overview, Trends and Products, Company Performance) | Power BI | Completed |
+| 6. Tableau Dashboard | 2 dashboards (Geography, Excluding Credit Reporting) built on aggregated SQL views | Tableau | Completed |
+| 7. Insights and Presentation | Summarize findings, develop recommendations, and prepare the final presentation | Documentation / Presentation | Completed |
 
 ## Data Model
 
@@ -117,7 +117,7 @@ The following KPIs are used to evaluate complaint volume and company response pe
 
 All dashboards share the same design system: a navy and sand color palette, a left sidebar for filters and navigation, and a 1600 x 952 content area.
 
-## Key Findings So Far
+## Key Findings
 
 - Credit reporting accounts for about **91%** of all complaints, and the three credit bureaus (Equifax, Experian, TransUnion) account for about **89%**.
 - Texas, Florida, and California have the highest complaint volumes.
@@ -141,6 +141,7 @@ All dashboards share the same design system: a navy and sand color palette, a le
 - **Data Collection, Cleaning, and SQL Warehouse:** Eslam Magdy and Mohamed Nabil
 - **SQL Analyst, KPIs, Queries, and Views:** Maram Hamdey
 - **Power BI data model, DAX measures, and Executive Overview page:** Eslam Magdy
+- **Power BI and Tableau dashboards:** Sahar Mahmoud, Mahmoud Abdelaal, and Eslam Magdy
 
 ### Role Details
 
@@ -155,20 +156,29 @@ All dashboards share the same design system: a navy and sand color palette, a le
 ```text
 CFPB-Complaints-Analytics-2026/
 │
-├── Data/                        # Project data files (additional files on Google Drive)
-│    │      
-│    ├── notebooks/
-│    │    └── complaints_data_cleaning.ipynb
-│    │  
-│    └── sql/
-│         ├── 01_schema_dimensions_fact.sql    # Star schema, keys, and indexes
-│         ├── 02_kpi_queries.sql               # KPI and analysis queries
-│         └── 03_dashboard_views.sql           # Dashboard views
+├── Data/                                  # All project files
+│   ├── DATA_NOTE.md                       # Data source and Drive link
+│   │
+│   ├── notebooks/
+│   │   ├── 00_cfpb_scraper.py                         # Data collection from the CFPB API
+│   │   ├── 01_python_eda_and_cleaning.ipynb           # EDA and data cleaning (Pandas)
+│   │   └── 02_postgresql_star_schema_and_kpis.ipynb   # Loading, star schema, KPIs, views
+│   │
+│   ├── sql/
+│   │   ├── 01_schema_dimensions_fact.sql      # Star schema, keys, and indexes
+│   │   ├── 02_kpi_queries.sql                 # KPI and analysis queries
+│   │   ├── 03_dashboard_views.sql             # Dashboard views (page 1)
+│   │   └── 04_dashboard_views_pages_2_3.sql   # Dashboard views (pages 2 and 3)
+│   │
+│   ├── powerbi/
+│   │   ├── CFPB_Complaints_Dashboard.pbix     # Power BI report
+│   │   └── cfpb_navy_sand_theme.json          # Report theme
+│   │
+│   └── docs/
+│       ├── CFPB_Project_Summary.docx          # Project summary and design decisions
+│       └── Dashboard_Build_Sheet.docx         # Step-by-step dashboard build sheet
 │
-├── powerbi/                     # Power BI report (.pbix) and theme
-├── tableau/                     # Tableau workbooks (.twbx)
-├── docs/                        # Documentation, screenshots, and presentation
-│
+├── .gitignore
 └── README.md
 ```
 
@@ -176,17 +186,16 @@ CFPB-Complaints-Analytics-2026/
 
 ## Project Status
 
-**Current status:** In Progress
+**Current status:** Completed
 
 - [x] Data collection
 - [x] Data cleaning
 - [x] PostgreSQL data warehouse
 - [x] SQL analysis and KPI development
 - [x] Power BI data model and measures
-- [x] Power BI page 1: Executive Overview
-- [ ] Power BI pages 2 and 3
-- [ ] Tableau dashboards
-- [ ] Final insights and presentation
+- [x] Power BI dashboard pages
+- [x] Tableau dashboards
+- [x] Final insights and presentation
 
 ## Instructor
 
@@ -200,4 +209,4 @@ DR/Amr Ayyad
 
 ---
 
-*This README will be updated as the project progresses and additional analyses and dashboards are completed.*
+*Final version of the project, December 2026.*
