@@ -159,6 +159,8 @@ CFPB-Complaints-Analytics-2026/
 ├── Data/                                  # All project files
 │   ├── DATA_NOTE.md                       # Data source and Drive link
 │   │
+│   ├── infographic.png                    # Project infographic
+│   │
 │   ├── notebooks/
 │   │   ├── 00_cfpb_scraper.py                         # Data collection from the CFPB API
 │   │   ├── 01_python_eda_and_cleaning.ipynb           # EDA and data cleaning (Pandas)
@@ -206,7 +208,8 @@ DR/Amr Ayyad
 - **Official data source:** [CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/)
 - **Data folder (GitHub):** [Data](https://github.com/EslamAbd-ElAziz/CFPB-Complaints-Analytics-2026/tree/main/Data)
 - **Project files (Google Drive):** [Open project folder](https://drive.google.com/drive/folders/1t9YN8XZRleKrMgYsO20TRaq-fTv2zWpH)
-
+- **Live Power BI report:** [Open the interactive dashboard](https://app.powerbi.com/view?r=eyJrIjoiNjVjODZiZWItYzk0OC00MDc2LWExMmUtZTIwMWU1MTA4ODllIiwidCI6IjI4NzlmMmQ1LWVlODYtNGUzMi04NjFlLTcyMzgxYjJlOTkzZCJ9&embedImagePlaceholder=true)
+- **Project infographic:** [View infographic](https://github.com/EslamAbd-ElAziz/CFPB-Complaints-Analytics-2026/blob/main/Data/Professional%20Data%20Analysis%20%E2%80%94%20DEPI%20Track%20Overview.pptx)
 ---
 
 *Final version of the project, December 2026.*
